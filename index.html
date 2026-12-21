@@ -1,0 +1,2732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventra — Discover. Book. Experience.</title>
+  <!-- Google Fonts: Poppins (headings) & Inter (body, labels, metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       EVENTRA DESIGN SYSTEM TOKENS (from DESIGN.md)
+       ===================================================================== */
+    :root {
+      --deep-indigo: #241B52;
+      --deep-indigo-dark: #19123B;
+      --primary-violet: #5940D8;
+      --primary-violet-hover: #4730B8;
+      --vibrant-coral: #FF6B61;
+      --vibrant-coral-hover: #E8584F;
+      --bg-offwhite: #FAF9FC;
+      --surface-white: #FFFFFF;
+      --text-charcoal: #252436;
+      --text-muted: #777487;
+      --border-light: #E9E6F0;
+      --soft-violet: #F0ECFF;
+      --light-coral: #FFF0EE;
+
+      /* Status Palette */
+      --status-success: #16A36A;
+      --status-success-bg: #E7F7F0;
+      --status-warning: #E99A24;
+      --status-warning-bg: #FDF4E4;
+      --status-error: #E5484D;
+      --status-error-bg: #FDECEC;
+      --status-info: #3478D4;
+      --status-info-bg: #EAF2FC;
+
+      /* Typography & Layout */
+      --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-sm: 0 2px 8px rgba(36, 27, 82, 0.05);
+      --shadow-md: 0 8px 24px rgba(36, 27, 82, 0.08);
+      --shadow-lg: 0 18px 42px rgba(36, 27, 82, 0.14);
+      --transition: all 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-offwhite);
+      color: var(--text-charcoal);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-heading);
+      color: var(--text-charcoal);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    button, input, select, textarea {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: var(--transition);
+    }
+
+    a {
+      color: var(--primary-violet);
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* =====================================================================
+       UTILITY / ROLE SWITCHER BAR (TOP STRIP)
+       ===================================================================== */
+    .role-strip {
+      background: var(--deep-indigo-dark);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.45rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+    }
+
+    .role-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .role-strip-label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 500;
+    }
+
+    .role-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--vibrant-coral);
+      display: inline-block;
+    }
+
+    .role-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.25rem;
+      border-radius: 999px;
+    }
+
+    .role-btn {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .role-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .role-btn.active {
+      background: var(--primary-violet);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(89, 64, 216, 0.45);
+    }
+
+    /* =====================================================================
+       BUTTONS & BADGES
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary-violet);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-violet-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(89, 64, 216, 0.28);
+    }
+
+    .btn-coral {
+      background: var(--vibrant-coral);
+      color: #fff;
+    }
+    .btn-coral:hover {
+      background: var(--vibrant-coral-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(255, 107, 97, 0.35);
+    }
+
+    .btn-outline {
+      background: var(--surface-white);
+      color: var(--primary-violet);
+      border: 1.5px solid var(--border-light);
+    }
+    .btn-outline:hover {
+      border-color: var(--primary-violet);
+      background: var(--soft-violet);
+    }
+
+    .btn-ghost {
+      color: var(--text-muted);
+      padding: 0.5rem 0.75rem;
+    }
+    .btn-ghost:hover {
+      color: var(--text-charcoal);
+      background: var(--border-light);
+    }
+
+    .btn-success {
+      background: var(--status-success);
+      color: #fff;
+    }
+    .btn-success:hover { filter: brightness(0.93); }
+
+    .btn-danger {
+      background: var(--status-error);
+      color: #fff;
+    }
+    .btn-danger:hover { filter: brightness(0.93); }
+
+    .btn-sm {
+      padding: 0.42rem 0.85rem;
+      font-size: 0.82rem;
+    }
+
+    .btn-lg {
+      padding: 0.85rem 1.75rem;
+      font-size: 1rem;
+      border-radius: var(--radius-md);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-violet { background: var(--soft-violet); color: var(--primary-violet); }
+    .badge-coral { background: var(--light-coral); color: var(--vibrant-coral); }
+    .badge-success { background: var(--status-success-bg); color: var(--status-success); }
+    .badge-warning { background: var(--status-warning-bg); color: #B4720D; }
+    .badge-error { background: var(--status-error-bg); color: var(--status-error); }
+    .badge-info { background: var(--status-info-bg); color: var(--status-info); }
+    .badge-muted { background: #F1EFF6; color: var(--text-muted); }
+
+    /* =====================================================================
+       BRAND LOGO
+       ===================================================================== */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       ATTENDEE / PUBLIC VIEW NAVBAR
+       ===================================================================== */
+    .top-nav {
+      background: var(--deep-indigo);
+      color: #fff;
+      position: sticky;
+      top: 38px;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(25, 18, 59, 0.18);
+    }
+
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+      padding: 0.65rem 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-link.active {
+      color: #fff;
+      background: rgba(89, 64, 216, 0.55);
+    }
+
+    .nav-count {
+      background: var(--vibrant-coral);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      padding: 0.38rem 0.9rem;
+      min-width: 210px;
+      max-width: 280px;
+      flex: 1;
+    }
+
+    .nav-search input {
+      background: transparent;
+      border: none;
+      color: #fff;
+      outline: none;
+      width: 100%;
+      font-size: 0.85rem;
+      margin-left: 0.45rem;
+    }
+
+    .nav-search input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* =====================================================================
+       HERO SECTION
+       ===================================================================== */
+    .hero {
+      background: linear-gradient(135deg, #241B52 0%, #3E2B96 52%, #5940D8 100%);
+      color: #fff;
+      padding: 4.5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 107, 97, 0.22) 0%, rgba(255, 107, 97, 0) 70%);
+      top: -160px;
+      right: -120px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      color: #fff;
+      font-size: clamp(2.15rem, 4.4vw, 3.4rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.12;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-search-bar {
+      display: flex;
+      gap: 0.6rem;
+      background: #fff;
+      padding: 0.45rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      max-width: 560px;
+      flex-wrap: wrap;
+    }
+
+    .hero-search-bar input {
+      flex: 1;
+      min-width: 180px;
+      border: none;
+      outline: none;
+      padding: 0.65rem 0.85rem;
+      color: var(--text-charcoal);
+      font-size: 0.95rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .hero-stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+    }
+
+    .hero-stat-card .num {
+      font-family: var(--font-heading);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .hero-stat-card .lbl {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 0.3rem;
+    }
+
+    /* =====================================================================
+       SECTIONS & CATEGORY PILLS
+       ===================================================================== */
+    .section {
+      padding: 2.75rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 0.25rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.75rem;
+      scrollbar-width: thin;
+    }
+
+    .pill {
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--surface-white);
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+
+    .pill:hover {
+      border-color: var(--primary-violet);
+      color: var(--primary-violet);
+    }
+
+    .pill.active {
+      background: var(--primary-violet);
+      color: #fff;
+      border-color: var(--primary-violet);
+      box-shadow: 0 4px 12px rgba(89, 64, 216, 0.25);
+    }
+
+    /* =====================================================================
+       EVENT CARDS GRID
+       ===================================================================== */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .event-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .event-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #D7D0EC;
+    }
+
+    .event-banner {
+      height: 158px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      overflow: hidden;
+    }
+
+    .event-banner svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+    }
+
+    .event-banner-top {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      right: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .price-pill {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--deep-indigo);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .event-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.65rem;
+    }
+
+    .event-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-charcoal);
+    }
+
+    .event-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .event-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .event-footer {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .availability-text {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--status-success);
+    }
+
+    .availability-text.low {
+      color: var(--vibrant-coral);
+    }
+
+    /* =====================================================================
+       DASHBOARD LAYOUT (ORGANIZER & ADMIN)
+       ===================================================================== */
+    .dashboard-layout {
+      display: flex;
+      min-height: calc(100vh - 38px);
+    }
+
+    .sidebar {
+      width: 260px;
+      background: var(--deep-indigo);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 1.5rem 1rem;
+      position: sticky;
+      top: 38px;
+      height: calc(100vh - 38px);
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      padding: 0 0.5rem 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1.25rem;
+    }
+
+    .sidebar-role-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--vibrant-coral);
+      font-weight: 700;
+      margin-top: 0.4rem;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      flex: 1;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 0.68rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: left;
+      width: 100%;
+    }
+
+    .sidebar-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .sidebar-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .sidebar-item.active {
+      background: var(--primary-violet);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(89, 64, 216, 0.4);
+    }
+
+    .dashboard-main {
+      flex: 1;
+      padding: 2rem;
+      background: var(--bg-offwhite);
+      min-width: 0;
+    }
+
+    .dash-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .dash-header h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .dash-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    /* =====================================================================
+       STATS CARDS & PANELS
+       ===================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stats-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stat-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-charcoal);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .panel {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       TABLES
+       ===================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-light);
+      background: #FAF9FC;
+    }
+
+    td {
+      padding: 0.9rem;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      background: #F4F2F9;
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+      color: var(--deep-indigo);
+    }
+
+    /* =====================================================================
+       DIGITAL TICKET PASS
+       ===================================================================== */
+    .tickets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .ticket-pass {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 165px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .ticket-pass-main {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      border-right: 2px dashed var(--border-light);
+      position: relative;
+    }
+
+    .ticket-pass-main::before,
+    .ticket-pass-main::after {
+      content: '';
+      position: absolute;
+      right: -10px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-offwhite);
+      border: 1px solid var(--border-light);
+    }
+
+    .ticket-pass-main::before { top: -9px; }
+    .ticket-pass-main::after { bottom: -9px; }
+
+    .ticket-pass-qr {
+      background: #FAF9FC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      gap: 0.45rem;
+    }
+
+    .ticket-qr-box {
+      background: #fff;
+      padding: 0.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ticket-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 0.35rem;
+    }
+
+    .ticket-meta-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .ticket-meta-value {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-charcoal);
+    }
+
+    /* =====================================================================
+       FORMS
+       ===================================================================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-charcoal);
+    }
+
+    .form-control {
+      padding: 0.68rem 0.9rem;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: var(--surface-white);
+      color: var(--text-charcoal);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-violet);
+      box-shadow: 0 0 0 3px var(--soft-violet);
+    }
+
+    textarea.form-control {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    /* =====================================================================
+       QR SCANNER SIMULATOR
+       ===================================================================== */
+    .scanner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .scanner-viewport {
+      background: var(--deep-indigo-dark);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+    }
+
+    .scanner-frame {
+      width: 190px;
+      height: 190px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .scanner-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--vibrant-coral);
+      border-style: solid;
+      border-width: 0;
+    }
+
+    .scanner-corner.tl { top: -2px; left: -2px; border-top-width: 4px; border-left-width: 4px; border-top-left-radius: 12px; }
+    .scanner-corner.tr { top: -2px; right: -2px; border-top-width: 4px; border-right-width: 4px; border-top-right-radius: 12px; }
+    .scanner-corner.bl { bottom: -2px; left: -2px; border-bottom-width: 4px; border-left-width: 4px; border-bottom-left-radius: 12px; }
+    .scanner-corner.br { bottom: -2px; right: -2px; border-bottom-width: 4px; border-right-width: 4px; border-bottom-right-radius: 12px; }
+
+    .scan-line {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, var(--vibrant-coral), transparent);
+      animation: scanMove 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scanMove {
+      0%, 100% { top: 14px; }
+      50% { top: calc(100% - 14px); }
+    }
+
+    .scan-result-box {
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-top: 1rem;
+      border: 1.5px solid var(--border-light);
+      display: none;
+    }
+
+    .scan-result-box.show { display: block; }
+    .scan-result-box.success { background: var(--status-success-bg); border-color: var(--status-success); color: #0E6A44; }
+    .scan-result-box.warning { background: var(--status-warning-bg); border-color: var(--status-warning); color: #8A5608; }
+    .scan-result-box.error { background: var(--status-error-bg); border-color: var(--status-error); color: #9E262A; }
+
+    /* =====================================================================
+       MODALS
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 18, 59, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface-white);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: modalIn 0.2s ease-out;
+    }
+
+    .modal.modal-sm { max-width: 480px; }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      z-index: 10;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .modal-close:hover { background: var(--light-coral); color: var(--vibrant-coral); }
+
+    .modal-body {
+      padding: 1.6rem;
+    }
+
+    .tier-card {
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-bottom: 0.7rem;
+    }
+
+    .tier-card:hover {
+      border-color: var(--primary-violet);
+      background: #FAF9FE;
+    }
+
+    .tier-card.selected {
+      border-color: var(--primary-violet);
+      background: var(--soft-violet);
+    }
+
+    .tier-card input[type="radio"] {
+      accent-color: var(--primary-violet);
+      width: 18px;
+      height: 18px;
+    }
+
+    /* =====================================================================
+       TOAST NOTIFICATION
+       ===================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .toast {
+      background: var(--deep-indigo);
+      color: #fff;
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      max-width: 340px;
+      border-left: 4px solid var(--vibrant-coral);
+      animation: modalIn 0.2s ease-out;
+    }
+
+    .toast.success { border-left-color: var(--status-success); }
+    .toast.error { border-left-color: var(--status-error); }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .site-footer {
+      background: var(--deep-indigo);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 2.5rem 0 1.75rem;
+      margin-top: 3rem;
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-bottom {
+      padding-top: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* =====================================================================
+       EMPTY STATES & HELPERS
+       ===================================================================== */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--surface-white);
+      border: 1px dashed var(--border-light);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      margin: 0.5rem 0;
+      color: var(--text-charcoal);
+    }
+
+    .hidden { display: none !important; }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 1024px) {
+      .events-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .tickets-grid { grid-template-columns: 1fr; }
+      .scanner-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .dashboard-layout { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 1rem;
+      }
+      .sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+      }
+      .sidebar-item { white-space: nowrap; width: auto; }
+      .dashboard-main { padding: 1.25rem; }
+      .top-nav { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      .events-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .stats-grid, .stats-grid.cols-3 { grid-template-columns: 1fr; }
+      .ticket-pass { grid-template-columns: 1fr; }
+      .ticket-pass-main { border-right: none; border-bottom: 2px dashed var(--border-light); }
+      .ticket-pass-main::before, .ticket-pass-main::after { display: none; }
+      .nav-search { max-width: 100%; width: 100%; order: 3; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       GLOBAL ROLE SWITCHER BAR
+       Allows instant preview of all 3 Eventra role interfaces
+       ===================================================================== -->
+  <div class="role-strip">
+    <div class="container role-strip-inner">
+      <div class="role-strip-label">
+        <span class="role-dot"></span>
+        <span>Eventra Prototype &bull; Active Role Preview</span>
+      </div>
+      <div class="role-switcher" role="tablist" aria-label="Switch User Role">
+        <button class="role-btn active" data-role="attendee" onclick="switchRole('attendee')">Attendee View</button>
+        <button class="role-btn" data-role="organizer" onclick="switchRole('organizer')">Organizer Dashboard</button>
+        <button class="role-btn" data-role="admin" onclick="switchRole('admin')">Admin Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. ATTENDEE / PUBLIC VIEW
+       ===================================================================== -->
+  <div id="view-attendee">
+    <header class="top-nav">
+      <div class="container top-nav-inner">
+        <button class="brand" onclick="setAttendeeTab('home')" aria-label="Eventra Home">
+          <!-- Custom Eventra Logo: Indigo & Vibrant Coral Location-Pin / Ticket SVG with center dot (no stars/sparkles) -->
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#5940D8"/>
+            <path d="M20 7C14.477 7 10 11.477 10 17C10 23.625 18.2 31.4 19.34 32.45C19.71 32.79 20.29 32.79 20.66 32.45C21.8 31.4 30 23.625 30 17C30 11.477 25.523 7 20 7Z" fill="#FFFFFF"/>
+            <rect x="13" y="13.5" width="14" height="7" rx="2" fill="#FF6B61"/>
+            <circle cx="20" cy="17" r="2" fill="#241B52"/>
+          </svg>
+          <span>Eventra</span>
+        </button>
+
+        <nav class="nav-links" aria-label="Main Navigation">
+          <button class="nav-link active" data-atab="home" onclick="setAttendeeTab('home')">Home</button>
+          <button class="nav-link" data-atab="discover" onclick="setAttendeeTab('discover')">Discover Events</button>
+          <button class="nav-link" data-atab="bookings" onclick="setAttendeeTab('bookings')">
+            My Bookings <span class="nav-count" id="nav-bookings-count">1</span>
+          </button>
+          <button class="nav-link" data-atab="tickets" onclick="setAttendeeTab('tickets')">
+            My Tickets <span class="nav-count" id="nav-tickets-count">1</span>
+          </button>
+        </nav>
+
+        <div class="nav-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="global-search-input" placeholder="Search campus events..." oninput="handleSearch(this.value)" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Sub-view: Home / Hero + Discovery -->
+    <main id="attendee-home">
+      <section class="hero" id="hero-banner">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-eyebrow">Centralized Campus Event &amp; Ticketing Platform</div>
+            <h1>Discover. Book.<br/>Experience.</h1>
+            <p>Find technical fests, cultural nights, sports tournaments, workshops, and seminars across campus. Book tickets in seconds and breeze through entry with verified digital QR passes.</p>
+            <div class="hero-search-bar">
+              <input type="text" id="hero-search-input" placeholder="Search by event name, club, or venue..." oninput="handleSearch(this.value)" />
+              <button class="btn btn-coral btn-lg" onclick="scrollToEvents()">Explore Events</button>
+            </div>
+          </div>
+          <div class="hero-stats" id="hero-stats-box">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="discover-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Upcoming Campus Events</h2>
+              <p>Browse verified events approved by campus administration</p>
+            </div>
+            <span class="badge badge-violet" id="events-result-count">6 Events</span>
+          </div>
+
+          <div class="filter-pills" id="category-pills">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="events-grid" id="events-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sub-view: My Bookings -->
+    <section class="section hidden" id="attendee-bookings">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>My Bookings</h2>
+            <p>Track all your confirmed and pending event registrations</p>
+          </div>
+          <button class="btn btn-outline" onclick="setAttendeeTab('discover')">+ Book Another Event</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap" id="bookings-table-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sub-view: My Tickets -->
+    <section class="section hidden" id="attendee-tickets">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>My Tickets</h2>
+            <p>Show your unique QR pass at the venue entrance for instant check-in</p>
+          </div>
+          <button class="btn btn-primary" onclick="switchRole('organizer'); setOrgTab('scanner')">Test in QR Scanner &rarr;</button>
+        </div>
+        <div class="tickets-grid" id="tickets-grid"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="11" fill="#5940D8"/>
+              <path d="M20 7C14.477 7 10 11.477 10 17C10 23.625 18.2 31.4 19.34 32.45C19.71 32.79 20.29 32.79 20.66 32.45C21.8 31.4 30 23.625 30 17C30 11.477 25.523 7 20 7Z" fill="#FFFFFF"/>
+              <rect x="13" y="13.5" width="14" height="7" rx="2" fill="#FF6B61"/>
+              <circle cx="20" cy="17" r="2" fill="#241B52"/>
+            </svg>
+            <span>Eventra</span>
+          </div>
+          <div>Discover. Book. Experience. &mdash; Built strictly to V1 PRD &amp; DESIGN specifications.</div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Eventra Campus Platform</span>
+          <span>No seat maps &bull; Category-inventory ticketing &bull; Verified QR entry</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       2. ORGANIZER DASHBOARD
+       ===================================================================== -->
+  <div id="view-organizer" class="dashboard-layout hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="#5940D8"/>
+            <path d="M20 7C14.477 7 10 11.477 10 17C10 23.625 18.2 31.4 19.34 32.45C19.71 32.79 20.29 32.79 20.66 32.45C21.8 31.4 30 23.625 30 17C30 11.477 25.523 7 20 7Z" fill="#FFFFFF"/>
+            <rect x="13" y="13.5" width="14" height="7" rx="2" fill="#FF6B61"/>
+            <circle cx="20" cy="17" r="2" fill="#241B52"/>
+          </svg>
+          <span>Eventra</span>
+        </div>
+        <div class="sidebar-role-tag">Organizer Studio</div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-item active" data-otab="dashboard" onclick="setOrgTab('dashboard')">
+          <span class="sidebar-item-left">Dashboard</span>
+        </button>
+        <button class="sidebar-item" data-otab="my-events" onclick="setOrgTab('my-events')">
+          <span class="sidebar-item-left">My Events</span>
+        </button>
+        <button class="sidebar-item" data-otab="create-event" onclick="setOrgTab('create-event')">
+          <span class="sidebar-item-left">Create Event</span>
+          <span class="badge badge-coral">+ New</span>
+        </button>
+        <button class="sidebar-item" data-otab="tickets" onclick="setOrgTab('tickets')">
+          <span class="sidebar-item-left">Ticket Management</span>
+        </button>
+        <button class="sidebar-item" data-otab="registrations" onclick="setOrgTab('registrations')">
+          <span class="sidebar-item-left">Registrations</span>
+        </button>
+        <button class="sidebar-item" data-otab="scanner" onclick="setOrgTab('scanner')">
+          <span class="sidebar-item-left">QR Scanner</span>
+        </button>
+        <button class="sidebar-item" data-otab="attendance" onclick="setOrgTab('attendance')">
+          <span class="sidebar-item-left">Attendance</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main" id="organizer-content">
+      <!-- Populated dynamically by JS -->
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       3. ADMINISTRATOR DASHBOARD
+       ===================================================================== -->
+  <div id="view-admin" class="dashboard-layout hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="#5940D8"/>
+            <path d="M20 7C14.477 7 10 11.477 10 17C10 23.625 18.2 31.4 19.34 32.45C19.71 32.79 20.29 32.79 20.66 32.45C21.8 31.4 30 23.625 30 17C30 11.477 25.523 7 20 7Z" fill="#FFFFFF"/>
+            <rect x="13" y="13.5" width="14" height="7" rx="2" fill="#FF6B61"/>
+            <circle cx="20" cy="17" r="2" fill="#241B52"/>
+          </svg>
+          <span>Eventra</span>
+        </div>
+        <div class="sidebar-role-tag">Admin Control</div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-item active" data-adtab="overview" onclick="setAdminTab('overview')">
+          <span class="sidebar-item-left">Overview</span>
+        </button>
+        <button class="sidebar-item" data-adtab="moderation" onclick="setAdminTab('moderation')">
+          <span class="sidebar-item-left">Event Moderation</span>
+          <span class="badge badge-coral" id="admin-pending-badge">1</span>
+        </button>
+        <button class="sidebar-item" data-adtab="users" onclick="setAdminTab('users')">
+          <span class="sidebar-item-left">User Management</span>
+        </button>
+        <button class="sidebar-item" data-adtab="logs" onclick="setAdminTab('logs')">
+          <span class="sidebar-item-left">Activity Logs</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main" id="admin-content">
+      <!-- Populated dynamically by JS -->
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: EVENT DETAILS & BOOKING
+       ===================================================================== -->
+  <div class="modal-backdrop" id="event-modal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('event-modal')" aria-label="Close modal">&times;</button>
+      <div id="event-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: STRIPE TEST MODE CHECKOUT SIMULATION
+       ===================================================================== -->
+  <div class="modal-backdrop" id="stripe-modal">
+    <div class="modal modal-sm">
+      <button class="modal-close" onclick="closeModal('stripe-modal')" aria-label="Close modal">&times;</button>
+      <div class="modal-body" id="stripe-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: ADMIN REJECT REASON
+       ===================================================================== -->
+  <div class="modal-backdrop" id="reject-modal">
+    <div class="modal modal-sm">
+      <button class="modal-close" onclick="closeModal('reject-modal')" aria-label="Close modal">&times;</button>
+      <div class="modal-body">
+        <h3 style="margin-bottom:0.4rem;">Reject Event Submission</h3>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:1rem;">Provide a brief reason for the organizer so they can revise and resubmit.</p>
+        <div class="form-group" style="margin-bottom:1.1rem;">
+          <label for="reject-reason-input">Moderation Feedback</label>
+          <textarea id="reject-reason-input" class="form-control" placeholder="e.g., Please clarify the venue capacity and add a valid schedule..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.6rem;">
+          <button class="btn btn-outline" onclick="closeModal('reject-modal')">Cancel</button>
+          <button class="btn btn-danger" onclick="confirmRejectEvent()">Confirm Rejection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    /* =====================================================================
+       EVENTRA CLIENT-SIDE STATE & DATA STORE
+       Connects Attendee, Organizer, and Admin dashboards seamlessly
+       ===================================================================== */
+    const CATEGORIES = ['All Events', 'Technical', 'Cultural', 'Sports', 'Workshop', 'Seminar', 'Competition'];
+
+    const CURRENT_USER = {
+      name: 'Aarav Patel',
+      email: 'aarav.patel@campus.edu',
+      id: 'STU-2026-0412'
+    };
+
+    const state = {
+      role: 'attendee',
+      attendeeTab: 'home',
+      orgTab: 'dashboard',
+      adminTab: 'overview',
+      selectedCategory: 'All Events',
+      searchQuery: '',
+      pendingRejectEventId: null,
+      pendingCheckout: null,
+      selectedScannerEventId: 'EVT-101',
+
+      events: [
+        {
+          id: 'EVT-101',
+          title: 'HackAura 2026: Campus AI Hackathon',
+          category: 'Technical',
+          organizer: 'ACM Student Chapter',
+          date: 'Jan 16, 2026',
+          time: '09:00 AM – 09:00 PM',
+          venue: 'Innovation Hub Auditorium',
+          description: 'A 12-hour flagship hackathon challenging student teams to build practical AI and campus utility prototypes. Mentorship, meals, and hardware kits provided.',
+          status: 'PUBLISHED',
+          gradient: 'linear-gradient(135deg, #241B52, #5940D8)',
+          capacity: 200,
+          tiers: [
+            { id: 'T1', name: 'Early Bird Pass', price: 199, capacity: 80, sold: 62 },
+            { id: 'T2', name: 'General Entry', price: 299, capacity: 120, sold: 74 }
+          ]
+        },
+        {
+          id: 'EVT-102',
+          title: 'Rhythm & Lights: Annual Cultural Night',
+          category: 'Cultural',
+          organizer: 'Student Cultural Council',
+          date: 'Jan 22, 2026',
+          time: '06:00 PM – 10:30 PM',
+          venue: 'Open Air Amphitheatre',
+          description: 'Celebrate music, dance, theatre, and live campus bands under the lights. Food stalls and student art showcases open from 5:30 PM.',
+          status: 'PUBLISHED',
+          gradient: 'linear-gradient(135deg, #5940D8, #FF6B61)',
+          capacity: 400,
+          tiers: [
+            { id: 'T1', name: 'General Entry', price: 150, capacity: 320, sold: 248 },
+            { id: 'T2', name: 'VIP Front Row', price: 399, capacity: 80, sold: 65 }
+          ]
+        },
+        {
+          id: 'EVT-103',
+          title: 'Inter-Department Futsal Championship',
+          category: 'Sports',
+          organizer: 'Campus Sports Guild',
+          date: 'Jan 25, 2026',
+          time: '08:00 AM – 05:00 PM',
+          venue: 'Synthetic Turf Arena B',
+          description: 'Fast-paced 5-a-side knockout futsal tournament featuring 16 department teams. Spectator seating is free with a valid digital ticket.',
+          status: 'PUBLISHED',
+          gradient: 'linear-gradient(135deg, #126E55, #16A36A)',
+          capacity: 300,
+          tiers: [
+            { id: 'T1', name: 'Free Spectator Entry', price: 0, capacity: 300, sold: 142 }
+          ]
+        },
+        {
+          id: 'EVT-104',
+          title: 'Product Design & Figma Systems Workshop',
+          category: 'Workshop',
+          organizer: 'Designers Collective',
+          date: 'Jan 29, 2026',
+          time: '02:00 PM – 05:30 PM',
+          venue: 'Seminar Hall 3B, Block C',
+          description: 'Hands-on session covering design tokens, auto-layout, interactive prototyping, and accessibility audits for modern web applications.',
+          status: 'PUBLISHED',
+          gradient: 'linear-gradient(135deg, #241B52, #3478D4)',
+          capacity: 80,
+          tiers: [
+            { id: 'T1', name: 'Student Workshop Seat', price: 99, capacity: 80, sold: 54 }
+          ]
+        },
+        {
+          id: 'EVT-105',
+          title: 'Founders Talk: Scaling Campus Startups',
+          category: 'Seminar',
+          organizer: 'E-Cell Entrepreneurship Club',
+          date: 'Feb 02, 2026',
+          time: '04:00 PM – 06:00 PM',
+          venue: 'Main Auditorium',
+          description: 'Hear directly from alumni founders about turning dorm-room projects into venture-backed companies, followed by an open Q&A.',
+          status: 'PUBLISHED',
+          gradient: 'linear-gradient(135deg, #B4720D, #E99A24)',
+          capacity: 250,
+          tiers: [
+            { id: 'T1', name: 'Free Entry', price: 0, capacity: 250, sold: 185 }
+          ]
+        },
+        {
+          id: 'EVT-106',
+          title: 'National Collegiate Debate Cup',
+          category: 'Competition',
+          organizer: 'Literary & Debate Society',
+          date: 'Feb 07, 2026',
+          time: '10:00 AM – 06:00 PM',
+          venue: 'Senate Conference Room',
+          description: 'British Parliamentary debate competition hosting speakers from 12 universities across the region.',
+          status: 'PENDING_REVIEW',
+          gradient: 'linear-gradient(135deg, #4A2574, #FF6B61)',
+          capacity: 120,
+          tiers: [
+            { id: 'T1', name: 'Observer Pass', price: 0, capacity: 80, sold: 0 },
+            { id: 'T2', name: 'Speaker Registration', price: 250, capacity: 40, sold: 0 }
+          ]
+        }
+      ],
+
+      bookings: [
+        {
+          id: 'BKG-8F4A-91C2',
+          eventId: 'EVT-101',
+          eventTitle: 'HackAura 2026: Campus AI Hackathon',
+          tierName: 'Early Bird Pass',
+          quantity: 1,
+          total: 199,
+          status: 'CONFIRMED',
+          createdAt: 'Dec 18, 2026, 04:12 PM',
+          attendee: 'Aarav Patel'
+        }
+      ],
+
+      tickets: [
+        {
+          ref: 'TKT-EVT101-A94F',
+          bookingId: 'BKG-8F4A-91C2',
+          eventId: 'EVT-101',
+          eventTitle: 'HackAura 2026: Campus AI Hackathon',
+          date: 'Jan 16, 2026',
+          time: '09:00 AM – 09:00 PM',
+          venue: 'Innovation Hub Auditorium',
+          tierName: 'Early Bird Pass',
+          attendeeName: 'Aarav Patel',
+          status: 'ACTIVE',
+          checkedInAt: null
+        }
+      ],
+
+      attendanceRecords: [],
+
+      users: [
+        { id: 'USR-001', name: 'Aarav Patel', email: 'aarav.patel@campus.edu', role: 'ATTENDEE', status: 'ACTIVE', joined: 'Aug 2025' },
+        { id: 'USR-002', name: 'Priya Nair', email: 'priya.nair@campus.edu', role: 'ORGANIZER', status: 'ACTIVE', joined: 'Jul 2025' },
+        { id: 'USR-003', name: 'Rohan Mehta', email: 'rohan.mehta@campus.edu', role: 'ORGANIZER', status: 'ACTIVE', joined: 'Sep 2025' },
+        { id: 'USR-004', name: 'Dr. Kavita Rao', email: 'k.rao@campus.edu', role: 'ADMIN', status: 'ACTIVE', joined: 'Jan 2025' },
+        { id: 'USR-005', name: 'Sneha Verma', email: 'sneha.verma@campus.edu', role: 'ATTENDEE', status: 'ACTIVE', joined: 'Oct 2025' }
+      ],
+
+      logs: [
+        { time: 'Today, 06:15 PM', type: 'INFO', message: 'Prototype initialized with 5 PUBLISHED events and 1 PENDING_REVIEW submission.' },
+        { time: 'Today, 05:40 PM', type: 'WARNING', message: 'Organizer submitted "National Collegiate Debate Cup" for admin moderation.' },
+        { time: 'Dec 18, 04:12 PM', type: 'SUCCESS', message: 'Booking BKG-8F4A-91C2 confirmed for Aarav Patel (HackAura 2026).' }
+      ]
+    };
+
+    /* =====================================================================
+       UTILITIES
+       ===================================================================== */
+    function addLog(type, message) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      state.logs.unshift({ time: `Today, ${timeStr}`, type, message });
+    }
+
+    function showToast(msg, variant = 'default') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `toast ${variant}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    }
+
+    function randomHex(len = 4) {
+      return Math.random().toString(16).substring(2, 2 + len).toUpperCase();
+    }
+
+    function getEventTotals(ev) {
+      const sold = ev.tiers.reduce((sum, t) => sum + t.sold, 0);
+      const cap = ev.tiers.reduce((sum, t) => sum + t.capacity, 0);
+      const revenue = ev.tiers.reduce((sum, t) => sum + (t.sold * t.price), 0);
+      const minPrice = Math.min(...ev.tiers.map(t => t.price));
+      return { sold, cap, remaining: Math.max(0, cap - sold), revenue, minPrice };
+    }
+
+    function statusBadge(status) {
+      const map = {
+        PUBLISHED: 'badge-success',
+        CONFIRMED: 'badge-success',
+        ACTIVE: 'badge-success',
+        CHECKED_IN: 'badge-success',
+        PENDING_REVIEW: 'badge-warning',
+        PENDING_PAYMENT: 'badge-warning',
+        USED: 'badge-muted',
+        DRAFT: 'badge-info',
+        REJECTED: 'badge-error'
+      };
+      return `<span class="badge ${map[status] || 'badge-muted'}">${status.replace('_', ' ')}</span>`;
+    }
+
+    /* Deterministic crisp SVG QR Pattern Generator for any ticket reference */
+    function generateQRSVG(code, size = 112) {
+      const cells = 21;
+      let hash = 0;
+      for (let i = 0; i < code.length; i++) {
+        hash = ((hash << 5) - hash) + code.charCodeAt(i);
+        hash |= 0;
+      }
+      const rects = [];
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= cells - 7) || (r >= cells - 7 && c < 7);
+
+      const drawFinder = (r0, c0) => {
+        rects.push(`<rect x="${c0}" y="${r0}" width="7" height="7" rx="0.8" fill="#241B52"/>`);
+        rects.push(`<rect x="${c0 + 1}" y="${r0 + 1}" width="5" height="5" rx="0.4" fill="#FFFFFF"/>`);
+        rects.push(`<rect x="${c0 + 2}" y="${r0 + 2}" width="3" height="3" rx="0.3" fill="#241B52"/>`);
+      };
+
+      drawFinder(0, 0);
+      drawFinder(0, cells - 7);
+      drawFinder(cells - 7, 0);
+
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          if (isFinder(r, c)) continue;
+          const seed = Math.abs(Math.sin((r * 31 + c * 17 + hash) * 12.9898) * 43758.5453);
+          if ((seed - Math.floor(seed)) > 0.48) {
+            rects.push(`<rect x="${c}" y="${r}" width="0.96" height="0.96" fill="#241B52"/>`);
+          }
+        }
+      }
+
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${cells} ${cells}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">${rects.join('')}</svg>`;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    /* Close modals on backdrop click */
+    document.querySelectorAll('.modal-backdrop').forEach(bd => {
+      bd.addEventListener('click', (e) => {
+        if (e.target === bd) bd.classList.remove('open');
+      });
+    });
+
+    /* =====================================================================
+       ROLE & TAB NAVIGATION
+       ===================================================================== */
+    function switchRole(role) {
+      state.role = role;
+      document.querySelectorAll('.role-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.role === role);
+      });
+
+      document.getElementById('view-attendee').classList.toggle('hidden', role !== 'attendee');
+      document.getElementById('view-organizer').classList.toggle('hidden', role !== 'organizer');
+      document.getElementById('view-admin').classList.toggle('hidden', role !== 'admin');
+
+      if (role === 'attendee') renderAttendee();
+      if (role === 'organizer') renderOrganizer();
+      if (role === 'admin') renderAdmin();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setAttendeeTab(tab) {
+      state.attendeeTab = tab;
+      document.querySelectorAll('.nav-link').forEach(el => {
+        el.classList.toggle('active', el.dataset.atab === tab);
+      });
+
+      document.getElementById('attendee-home').classList.toggle('hidden', !(tab === 'home' || tab === 'discover'));
+      document.getElementById('hero-banner').classList.toggle('hidden', tab === 'discover');
+      document.getElementById('attendee-bookings').classList.toggle('hidden', tab !== 'bookings');
+      document.getElementById('attendee-tickets').classList.toggle('hidden', tab !== 'tickets');
+
+      renderAttendee();
+    }
+
+    function scrollToEvents() {
+      setAttendeeTab('home');
+      document.getElementById('discover-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setOrgTab(tab) {
+      state.orgTab = tab;
+      document.querySelectorAll('#view-organizer .sidebar-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.otab === tab);
+      });
+      renderOrganizer();
+    }
+
+    function setAdminTab(tab) {
+      state.adminTab = tab;
+      document.querySelectorAll('#view-admin .sidebar-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.adtab === tab);
+      });
+      renderAdmin();
+    }
+
+    /* =====================================================================
+       ATTENDEE VIEW RENDERING
+       ===================================================================== */
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      document.getElementById('global-search-input').value = val;
+      const hs = document.getElementById('hero-search-input');
+      if (hs) hs.value = val;
+      renderEventsGrid();
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      renderCategoryPills();
+      renderEventsGrid();
+    }
+
+    function renderCategoryPills() {
+      document.getElementById('category-pills').innerHTML = CATEGORIES.map(cat => `
+        <button class="pill ${state.selectedCategory === cat ? 'active' : ''}" onclick="selectCategory('${cat}')">${cat}</button>
+      `).join('');
+    }
+
+    function renderHeroStats() {
+      const published = state.events.filter(e => e.status === 'PUBLISHED');
+      const totalTicketsSold = published.reduce((s, e) => s + getEventTotals(e).sold, 0);
+      document.getElementById('hero-stats-box').innerHTML = `
+        <div class="hero-stat-card">
+          <div class="num">${published.length}</div>
+          <div class="lbl">Live Campus Events</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="num">${totalTicketsSold}</div>
+          <div class="lbl">Tickets Booked</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="num">100%</div>
+          <div class="lbl">Verified QR Entry</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="num">${CATEGORIES.length - 1}</div>
+          <div class="lbl">Event Categories</div>
+        </div>
+      `;
+    }
+
+    function renderEventsGrid() {
+      const filtered = state.events.filter(ev => {
+        if (ev.status !== 'PUBLISHED') return false;
+        const matchCat = state.selectedCategory === 'All Events' || ev.category === state.selectedCategory;
+        const q = state.searchQuery;
+        const matchQ = !q ||
+          ev.title.toLowerCase().includes(q) ||
+          ev.venue.toLowerCase().includes(q) ||
+          ev.organizer.toLowerCase().includes(q) ||
+          ev.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('events-result-count').textContent = `${filtered.length} Event${filtered.length === 1 ? '' : 's'}`;
+
+      if (!filtered.length) {
+        document.getElementById('events-grid').innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <h3>No events match your filter</h3>
+            <p>Try clearing your search or choosing another category.</p>
+          </div>
+        `;
+        return;
+      }
+
+      document.getElementById('events-grid').innerHTML = filtered.map(ev => {
+        const totals = getEventTotals(ev);
+        const priceLabel = totals.minPrice === 0 ? 'Free' : `From ₹${totals.minPrice}`;
+        const lowStock = totals.remaining < 25;
+        return `
+          <article class="event-card">
+            <div class="event-banner" style="background:${ev.gradient};">
+              <svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="340" cy="30" r="95" fill="#FFFFFF"/>
+                <circle cx="55" cy="145" r="70" fill="#FFFFFF"/>
+              </svg>
+              <div class="event-banner-top">
+                <span class="badge" style="background:rgba(36,27,82,0.75);color:#fff;">${ev.category}</span>
+                <span class="price-pill">${priceLabel}</span>
+              </div>
+            </div>
+            <div class="event-body">
+              <h3 class="event-title">${ev.title}</h3>
+              <div class="event-meta">
+                <div class="event-meta-row"><strong>Date:</strong> ${ev.date} &bull; ${ev.time}</div>
+                <div class="event-meta-row"><strong>Venue:</strong> ${ev.venue}</div>
+                <div class="event-meta-row"><strong>Host:</strong> ${ev.organizer}</div>
+              </div>
+              <div class="event-footer">
+                <span class="availability-text ${lowStock ? 'low' : ''}">${totals.remaining} seats left</span>
+                <button class="btn btn-primary btn-sm" onclick="openEventModal('${ev.id}')">View Details</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderBookingsTable() {
+      const wrap = document.getElementById('bookings-table-wrap');
+      if (!state.bookings.length) {
+        wrap.innerHTML = `<div class="empty-state"><h3>No bookings yet</h3><p>Explore campus events and reserve your spot.</p></div>`;
+        return;
+      }
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Booking Reference</th>
+              <th>Event</th>
+              <th>Ticket Category</th>
+              <th>Qty</th>
+              <th>Total Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${state.bookings.map(b => `
+              <tr>
+                <td><span class="mono">${b.id}</span></td>
+                <td><strong>${b.eventTitle}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${b.createdAt}</div></td>
+                <td>${b.tierName}</td>
+                <td>${b.quantity}</td>
+                <td><strong>${b.total === 0 ? 'Free' : `₹${b.total}`}</strong></td>
+                <td>${statusBadge(b.status)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderTicketsGrid() {
+      const grid = document.getElementById('tickets-grid');
+      if (!state.tickets.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>No digital tickets</h3><p>Once you book an event, your QR ticket passes appear here.</p></div>`;
+        return;
+      }
+      grid.innerHTML = state.tickets.map(t => `
+        <div class="ticket-pass">
+          <div class="ticket-pass-main">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span class="badge badge-violet">${t.tierName}</span>
+              ${statusBadge(t.status)}
+            </div>
+            <h3 style="font-size:1.12rem;">${t.eventTitle}</h3>
+            <div class="ticket-meta-grid">
+              <div>
+                <div class="ticket-meta-label">Attendee</div>
+                <div class="ticket-meta-value">${t.attendeeName}</div>
+              </div>
+              <div>
+                <div class="ticket-meta-label">Booking ID</div>
+                <div class="ticket-meta-value mono" style="font-size:0.76rem;">${t.bookingId}</div>
+              </div>
+              <div>
+                <div class="ticket-meta-label">Date &amp; Time</div>
+                <div class="ticket-meta-value">${t.date}</div>
+              </div>
+              <div>
+                <div class="ticket-meta-label">Venue</div>
+                <div class="ticket-meta-value">${t.venue}</div>
+              </div>
+            </div>
+          </div>
+          <div class="ticket-pass-qr">
+            <div class="ticket-qr-box">${generateQRSVG(t.ref, 108)}</div>
+            <div class="mono" style="font-size:0.72rem;font-weight:700;">${t.ref}</div>
+            <div style="font-size:0.7rem;color:var(--text-muted);">${t.status === 'USED' ? 'Checked In' : 'Valid for Entry'}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAttendee() {
+      document.getElementById('nav-bookings-count').textContent = state.bookings.length;
+      document.getElementById('nav-tickets-count').textContent = state.tickets.length;
+      renderHeroStats();
+      renderCategoryPills();
+      renderEventsGrid();
+      renderBookingsTable();
+      renderTicketsGrid();
+    }
+
+    /* =====================================================================
+       EVENT DETAIL & BOOKING FLOW (No seat maps; ticket-category inventory)
+       ===================================================================== */
+    let activeBookingState = { eventId: null, tierId: null, qty: 1 };
+
+    function openEventModal(eventId) {
+      const ev = state.events.find(e => e.id === eventId);
+      if (!ev) return;
+      activeBookingState = { eventId: ev.id, tierId: ev.tiers[0].id, qty: 1 };
+      renderEventModalContent(ev);
+      openModal('event-modal');
+    }
+
+    function selectTier(tierId) {
+      activeBookingState.tierId = tierId;
+      const ev = state.events.find(e => e.id === activeBookingState.eventId);
+      renderEventModalContent(ev);
+    }
+
+    function updateBookingQty(delta) {
+      const ev = state.events.find(e => e.id === activeBookingState.eventId);
+      const tier = ev.tiers.find(t => t.id === activeBookingState.tierId);
+      const maxAvail = Math.min(10, tier.capacity - tier.sold);
+      activeBookingState.qty = Math.max(1, Math.min(maxAvail, activeBookingState.qty + delta));
+      renderEventModalContent(ev);
+    }
+
+    function renderEventModalContent(ev) {
+      const selectedTier = ev.tiers.find(t => t.id === activeBookingState.tierId);
+      const total = selectedTier.price * activeBookingState.qty;
+
+      document.getElementById('event-modal-body').innerHTML = `
+        <div style="background:${ev.gradient};color:#fff;padding:2rem 1.6rem 1.4rem;border-radius:var(--radius-xl) var(--radius-xl) 0 0;">
+          <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;margin-bottom:0.65rem;">${ev.category}</span>
+          <h2 style="color:#fff;font-size:1.55rem;margin-bottom:0.4rem;">${ev.title}</h2>
+          <p style="color:rgba(255,255,255,0.88);font-size:0.9rem;">Organized by ${ev.organizer}</p>
+        </div>
+        <div class="modal-body">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.85rem;margin-bottom:1.25rem;padding:0.95rem;background:var(--bg-offwhite);border-radius:var(--radius-md);border:1px solid var(--border-light);">
+            <div><div class="ticket-meta-label">Date</div><div class="ticket-meta-value">${ev.date}</div></div>
+            <div><div class="ticket-meta-label">Time</div><div class="ticket-meta-value">${ev.time}</div></div>
+            <div><div class="ticket-meta-label">Venue</div><div class="ticket-meta-value">${ev.venue}</div></div>
+          </div>
+
+          <p style="color:var(--text-charcoal);font-size:0.92rem;margin-bottom:1.4rem;">${ev.description}</p>
+
+          <h4 style="margin-bottom:0.75rem;">Select Ticket Category</h4>
+          ${ev.tiers.map(t => {
+            const left = t.capacity - t.sold;
+            const isSel = t.id === activeBookingState.tierId;
+            return `
+              <label class="tier-card ${isSel ? 'selected' : ''}" onclick="selectTier('${t.id}')">
+                <div style="display:flex;align-items:center;gap:0.75rem;">
+                  <input type="radio" name="ticket-tier" ${isSel ? 'checked' : ''} />
+                  <div>
+                    <div style="font-weight:700;font-size:0.95rem;">${t.name}</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);">${left} tickets remaining</div>
+                  </div>
+                </div>
+                <div style="font-weight:800;font-size:1.05rem;color:var(--deep-indigo);">
+                  ${t.price === 0 ? 'Free' : `₹${t.price}`}
+                </div>
+              </label>
+            `;
+          }).join('')}
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:1.35rem;padding-top:1.15rem;border-top:1px solid var(--border-light);">
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <span style="font-size:0.86rem;font-weight:600;">Quantity:</span>
+              <div style="display:inline-flex;align-items:center;border:1.5px solid var(--border-light);border-radius:8px;overflow:hidden;">
+                <button class="btn-ghost" style="padding:0.35rem 0.75rem;font-weight:700;" onclick="updateBookingQty(-1)">−</button>
+                <span style="padding:0 0.75rem;font-weight:700;">${activeBookingState.qty}</span>
+                <button class="btn-ghost" style="padding:0.35rem 0.75rem;font-weight:700;" onclick="updateBookingQty(1)">+</button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;">
+              <div style="text-align:right;">
+                <div style="font-size:0.74rem;color:var(--text-muted);font-weight:600;">TOTAL</div>
+                <div style="font-size:1.25rem;font-weight:800;color:var(--deep-indigo);">${total === 0 ? 'Free' : `₹${total}`}</div>
+              </div>
+              <button class="btn btn-coral btn-lg" onclick="initiateBooking()">Book Now</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initiateBooking() {
+      const ev = state.events.find(e => e.id === activeBookingState.eventId);
+      const tier = ev.tiers.find(t => t.id === activeBookingState.tierId);
+      const qty = activeBookingState.qty;
+      const total = tier.price * qty;
+
+      if (total === 0) {
+        finalizeBooking(ev, tier, qty, total);
+        closeModal('event-modal');
+      } else {
+        state.pendingCheckout = { ev, tier, qty, total };
+        closeModal('event-modal');
+        document.getElementById('stripe-modal-body').innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+            <span class="badge badge-info">Stripe Test Mode</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);">Simulated Checkout</span>
+          </div>
+          <h3 style="margin-bottom:0.3rem;">Complete Your Payment</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.15rem;">
+            ${qty}× ${tier.name} for <strong>${ev.title}</strong>
+          </p>
+          <div style="background:var(--bg-offwhite);padding:0.9rem;border-radius:var(--radius-md);border:1px solid var(--border-light);display:flex;justify-content:space-between;margin-bottom:1.15rem;">
+            <span style="font-weight:600;">Amount Due</span>
+            <strong style="color:var(--deep-indigo);font-size:1.15rem;">₹${total}</strong>
+          </div>
+          <div class="form-group" style="margin-bottom:0.85rem;">
+            <label>Card Number (Test)</label>
+            <input class="form-control mono" value="4242 •••• •••• 4242" readonly />
+          </div>
+          <div class="form-grid" style="margin-bottom:1.25rem;">
+            <div class="form-group">
+              <label>Expiry</label>
+              <input class="form-control mono" value="12/28" readonly />
+            </div>
+            <div class="form-group">
+              <label>CVC</label>
+              <input class="form-control mono" value="424" readonly />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg" style="width:100%;" onclick="confirmStripePayment()">Pay ₹${total} &amp; Generate QR Tickets</button>
+        `;
+        openModal('stripe-modal');
+      }
+    }
+
+    function confirmStripePayment() {
+      if (!state.pendingCheckout) return;
+      const { ev, tier, qty, total } = state.pendingCheckout;
+      state.pendingCheckout = null;
+      closeModal('stripe-modal');
+      finalizeBooking(ev, tier, qty, total);
+    }
+
+    function finalizeBooking(ev, tier, qty, total) {
+      tier.sold += qty;
+      const bookingId = `BKG-${randomHex(4)}-${randomHex(4)}`;
+      state.bookings.unshift({
+        id: bookingId,
+        eventId: ev.id,
+        eventTitle: ev.title,
+        tierName: tier.name,
+        quantity: qty,
+        total,
+        status: 'CONFIRMED',
+        createdAt: 'Just now',
+        attendee: CURRENT_USER.name
+      });
+
+      for (let i = 0; i < qty; i++) {
+        const ref = `TKT-${ev.id.replace('-', '')}-${randomHex(4)}`;
+        state.tickets.unshift({
+          ref,
+          bookingId,
+          eventId: ev.id,
+          eventTitle: ev.title,
+          date: ev.date,
+          time: ev.time,
+          venue: ev.venue,
+          tierName: tier.name,
+          attendeeName: CURRENT_USER.name,
+          status: 'ACTIVE',
+          checkedInAt: null
+        });
+      }
+
+      addLog('SUCCESS', `Booking ${bookingId} confirmed (${qty}× ${tier.name}) for ${ev.title}.`);
+      showToast(`Booking confirmed! ${qty} QR ticket${qty > 1 ? 's' : ''} generated.`, 'success');
+      setAttendeeTab('tickets');
+    }
+
+    /* =====================================================================
+       ORGANIZER DASHBOARD RENDERING
+       ===================================================================== */
+    function renderOrganizer() {
+      const container = document.getElementById('organizer-content');
+      const totalRevenue = state.events.reduce((s, e) => s + getEventTotals(e).revenue, 0);
+      const totalSold = state.events.reduce((s, e) => s + getEventTotals(e).sold, 0);
+      const activeEvents = state.events.filter(e => e.status === 'PUBLISHED').length;
+
+      if (state.orgTab === 'dashboard' || state.orgTab === 'my-events') {
+        container.innerHTML = `
+          <div class="dash-header">
+            <div>
+              <h2>${state.orgTab === 'dashboard' ? 'Organizer Overview' : 'My Events'}</h2>
+              <p>Manage your campus events, track live sales, and verify attendee check-ins</p>
+            </div>
+            <button class="btn btn-coral" onclick="setOrgTab('create-event')">+ Create New Event</button>
+          </div>
+
+          <div class="stats-grid cols-3">
+            <div class="stat-card">
+              <div class="stat-value">₹${totalRevenue.toLocaleString('en-IN')}</div>
+              <div class="stat-label">Total Revenue</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">${totalSold}</div>
+              <div class="stat-label">Tickets Sold</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">${activeEvents}</div>
+              <div class="stat-label">Active Published Events</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <span>Event Listings</span>
+              <span class="badge badge-violet">${state.events.length} Total</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Event Name</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Tickets Sold / Cap</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.events.map(ev => {
+                    const tot = getEventTotals(ev);
+                    return `
+                      <tr>
+                        <td><strong>${ev.title}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${ev.venue}</div></td>
+                        <td><span class="badge badge-violet">${ev.category}</span></td>
+                        <td>${ev.date}</td>
+                        <td><strong>${tot.sold}</strong> / ${tot.cap}</td>
+                        <td>${statusBadge(ev.status)}</td>
+                        <td>
+                          <button class="btn btn-outline btn-sm" onclick="state.selectedScannerEventId='${ev.id}'; setOrgTab('scanner')">Scan QR</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (state.orgTab === 'create-event') {
+        container.innerHTML = `
+          <div class="dash-header">
+            <div>
+              <h2>Create Event</h2>
+              <p>Submitted events enter the Admin moderation queue as PENDING_REVIEW</p>
+            </div>
+          </div>
+          <div class="panel">
+            <form onsubmit="handleCreateEvent(event)">
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label>Event Title *</label>
+                  <input required id="ce-title" class="form-control" placeholder="e.g., Robotics Expo 2026" />
+                </div>
+                <div class="form-group full">
+                  <label>Event Description *</label>
+                  <textarea required id="ce-desc" class="form-control" placeholder="Describe the schedule, highlights, and who should attend..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Category *</label>
+                  <select id="ce-cat" class="form-control">
+                    ${CATEGORIES.filter(c => c !== 'All Events').map(c => `<option value="${c}">${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Venue *</label>
+                  <input required id="ce-venue" class="form-control" placeholder="e.g., Auditorium Hall A" />
+                </div>
+                <div class="form-group">
+                  <label>Event Date *</label>
+                  <input required id="ce-date" class="form-control" placeholder="e.g., Feb 14, 2026" />
+                </div>
+                <div class="form-group">
+                  <label>Start – End Time *</label>
+                  <input required id="ce-time" class="form-control" placeholder="e.g., 10:00 AM – 04:00 PM" />
+                </div>
+                <div class="form-group">
+                  <label>Ticket Tier Name *</label>
+                  <input required id="ce-tier-name" class="form-control" value="General Entry" />
+                </div>
+                <div class="form-group">
+                  <label>Ticket Price (₹, 0 for Free) *</label>
+                  <input required type="number" min="0" id="ce-tier-price" class="form-control" value="0" />
+                </div>
+                <div class="form-group">
+                  <label>Total Ticket Capacity *</label>
+                  <input required type="number" min="10" id="ce-cap" class="form-control" value="150" />
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:1.5rem;">
+                <button type="button" class="btn btn-outline" onclick="setOrgTab('my-events')">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-lg">Submit for Admin Approval</button>
+              </div>
+            </form>
+          </div>
+        `;
+      } else if (state.orgTab === 'tickets') {
+        container.innerHTML = `
+          <div class="dash-header">
+            <div><h2>Ticket Management</h2><p>Category-level inventory &amp; pricing overview (no seat maps)</p></div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Event</th><th>Tier Name</th><th>Price</th><th>Sold</th><th>Remaining</th></tr></thead>
+                <tbody>
+                  ${state.events.flatMap(ev => ev.tiers.map(t => `
+                    <tr>
+                      <td><strong>${ev.title}</strong></td>
+                      <td>${t.name}</td>
+                      <td>${t.price === 0 ? 'Free' : `₹${t.price}`}</td>
+                      <td>${t.sold}</td>
+                      <td>${t.capacity - t.sold}</td>
+                    </tr>
+                  `)).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (state.orgTab === 'registrations') {
+        container.innerHTML = `
+          <div class="dash-header">
+            <div><h2>Registrations</h2><p>All attendee bookings across your campus events</p></div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Booking ID</th><th>Attendee</th><th>Event</th><th>Tier</th><th>Qty</th><th>Status</th></tr></thead>
+                <tbody>
+                  ${state.bookings.map(b => `
+                    <tr>
+                      <td><span class="mono">${b.id}</span></td>
+                      <td>${b.attendee}</td>
+                      <td>${b.eventTitle}</td>
+                      <td>${b.tierName}</td>
+                      <td>${b.quantity}</td>
+                      <td>${statusBadge(b.status)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (state.orgTab === 'scanner') {
+        const sampleActive = state.tickets.find(t => t.eventId === state.selectedScannerEventId) || state.tickets[0];
+        container.innerHTML = `
+          <div class="dash-header">
+            <div>
+              <h2>QR Scanner &amp; Attendance Verification</h2>
+              <p>Select an event and scan or enter a ticket reference to check in attendees</p>
+            </div>
+          </div>
+          <div class="scanner-grid">
+            <div class="panel">
+              <div class="form-group" style="margin-bottom:1.15rem;">
+                <label>Active Check-In Event</label>
+                <select class="form-control" onchange="state.selectedScannerEventId=this.value; renderOrganizer();">
+                  ${state.events.map(ev => `<option value="${ev.id}" ${ev.id === state.selectedScannerEventId ? 'selected' : ''}>${ev.title}</option>`).join('')}
+                </select>
+              </div>
+              <div class="scanner-viewport">
+                <div class="scanner-frame">
+                  <div class="scanner-corner tl"></div>
+                  <div class="scanner-corner tr"></div>
+                  <div class="scanner-corner bl"></div>
+                  <div class="scanner-corner br"></div>
+                  <div class="scan-line"></div>
+                  <span style="font-size:0.78rem;color:rgba(255,255,255,0.7);">Camera Active</span>
+                </div>
+                <p style="font-size:0.84rem;color:rgba(255,255,255,0.8);">Align attendee QR pass within the frame</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">Manual Ticket Verification</div>
+              <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">Enter a generated Ticket Reference (e.g. from "My Tickets") or Booking ID:</p>
+              <div class="form-group" style="margin-bottom:0.85rem;">
+                <label for="manual-ticket-input">Ticket Reference</label>
+                <input id="manual-ticket-input" class="form-control mono" placeholder="TKT-EVT101-XXXX" value="${sampleActive ? sampleActive.ref : ''}" />
+              </div>
+              <button class="btn btn-primary" style="width:100%;" onclick="verifyTicket()">Verify &amp; Check In</button>
+              <div id="scan-result" class="scan-result-box"></div>
+              <div style="margin-top:1.15rem;padding-top:1rem;border-top:1px solid var(--border-light);font-size:0.8rem;color:var(--text-muted);">
+                <strong>Quick Tip:</strong> Click "Verify &amp; Check In" once for Green <code>CHECKED_IN</code>, click again for Amber <code>ALREADY_USED</code>, or switch the event dropdown for Red <code>WRONG_EVENT</code>.
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.orgTab === 'attendance') {
+        container.innerHTML = `
+          <div class="dash-header">
+            <div><h2>Attendance Logs</h2><p>Real-time record of verified check-ins</p></div>
+          </div>
+          <div class="panel">
+            ${state.attendanceRecords.length === 0 ? `<div class="empty-state"><h3>No check-ins yet</h3><p>Use the QR Scanner to verify an attendee ticket.</p></div>` : `
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Ticket Ref</th><th>Attendee</th><th>Event</th><th>Checked In At</th><th>Status</th></tr></thead>
+                  <tbody>
+                    ${state.attendanceRecords.map(r => `
+                      <tr>
+                        <td><span class="mono">${r.ref}</span></td>
+                        <td>${r.attendeeName}</td>
+                        <td>${r.eventTitle}</td>
+                        <td>${r.time}</td>
+                        <td>${statusBadge('CHECKED_IN')}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        `;
+      }
+    }
+
+    function handleCreateEvent(e) {
+      e.preventDefault();
+      const title = document.getElementById('ce-title').value.trim();
+      const description = document.getElementById('ce-desc').value.trim();
+      const category = document.getElementById('ce-cat').value;
+      const venue = document.getElementById('ce-venue').value.trim();
+      const date = document.getElementById('ce-date').value.trim();
+      const time = document.getElementById('ce-time').value.trim();
+      const tierName = document.getElementById('ce-tier-name').value.trim();
+      const price = Math.max(0, Number(document.getElementById('ce-tier-price').value));
+      const capacity = Math.max(10, Number(document.getElementById('ce-cap').value));
+
+      const id = `EVT-${100 + state.events.length + 1}`;
+      state.events.unshift({
+        id,
+        title,
+        category,
+        organizer: 'Student Organizer Club',
+        date,
+        time,
+        venue,
+        description,
+        status: 'PENDING_REVIEW',
+        gradient: 'linear-gradient(135deg, #241B52, #5940D8)',
+        capacity,
+        tiers: [{ id: 'T1', name: tierName, price, capacity, sold: 0 }]
+      });
+
+      addLog('WARNING', `New event "${title}" submitted for review (PENDING_REVIEW).`);
+      showToast('Event submitted for Admin approval!', 'success');
+      setOrgTab('my-events');
+    }
+
+    function verifyTicket() {
+      const code = document.getElementById('manual-ticket-input').value.trim().toUpperCase();
+      const box = document.getElementById('scan-result');
+      box.className = 'scan-result-box show';
+
+      const ticket = state.tickets.find(t => t.ref === code || t.bookingId === code);
+      if (!ticket) {
+        box.classList.add('error');
+        box.innerHTML = `<strong>INVALID</strong> &mdash; No ticket found for reference <code>${code || '(empty)'}</code>.`;
+        return;
+      }
+
+      if (ticket.eventId !== state.selectedScannerEventId) {
+        box.classList.add('error');
+        box.innerHTML = `<strong>WRONG_EVENT</strong> &mdash; Ticket <code>${ticket.ref}</code> belongs to <em>${ticket.eventTitle}</em>, not the selected event.`;
+        return;
+      }
+
+      if (ticket.status === 'USED') {
+        box.classList.add('warning');
+        box.innerHTML = `<strong>ALREADY_USED</strong> &mdash; Ticket <code>${ticket.ref}</code> for ${ticket.attendeeName} was already checked in at ${ticket.checkedInAt}.`;
+        return;
+      }
+
+      const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      ticket.status = 'USED';
+      ticket.checkedInAt = nowStr;
+      state.attendanceRecords.unshift({
+        ref: ticket.ref,
+        attendeeName: ticket.attendeeName,
+        eventTitle: ticket.eventTitle,
+        time: `Today, ${nowStr}`
+      });
+
+      addLog('SUCCESS', `Ticket ${ticket.ref} (${ticket.attendeeName}) CHECKED_IN for ${ticket.eventTitle}.`);
+      box.classList.add('success');
+      box.innerHTML = `<strong>CHECKED_IN</strong> &mdash; Welcome, ${ticket.attendeeName}! (${ticket.tierName}) verified at ${nowStr}.`;
+      showToast(`Checked in: ${ticket.attendeeName}`, 'success');
+    }
+
+    /* =====================================================================
+       ADMIN DASHBOARD RENDERING
+       ===================================================================== */
+    function renderAdmin() {
+      const pendingEvents = state.events.filter(e => e.status === 'PENDING_REVIEW');
+      document.getElementById('admin-pending-badge').textContent = pendingEvents.length;
+      const container = document.getElementById('admin-content');
+
+      if (state.adminTab === 'overview' || state.adminTab === 'moderation') {
+        const orgCount = state.users.filter(u => u.role === 'ORGANIZER').length;
+        container.innerHTML = `
+          <div class="dash-header">
+            <div>
+              <h2>${state.adminTab === 'overview' ? 'Administrator Overview' : 'Event Moderation Queue'}</h2>
+              <p>Review, approve, or reject organizer submissions across campus</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-value">${state.users.length}</div><div class="stat-label">Total Users</div></div>
+            <div class="stat-card"><div class="stat-value">${orgCount}</div><div class="stat-label">Total Organizers</div></div>
+            <div class="stat-card"><div class="stat-value">${state.events.length}</div><div class="stat-label">Total Events</div></div>
+            <div class="stat-card"><div class="stat-value" style="color:var(--vibrant-coral);">${pendingEvents.length}</div><div class="stat-label">Pending Reviews</div></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <span>Pending Moderation Queue</span>
+              ${statusBadge('PENDING_REVIEW')}
+            </div>
+            ${pendingEvents.length === 0 ? `<div class="empty-state"><h3>Queue is clear!</h3><p>All event submissions have been reviewed.</p></div>` : `
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Event</th><th>Organizer</th><th>Category</th><th>Venue &amp; Date</th><th>Actions</th></tr></thead>
+                  <tbody>
+                    ${pendingEvents.map(ev => `
+                      <tr>
+                        <td><strong>${ev.title}</strong></td>
+                        <td>${ev.organizer}</td>
+                        <td><span class="badge badge-violet">${ev.category}</span></td>
+                        <td>${ev.venue} &bull; ${ev.date}</td>
+                        <td style="display:flex;gap:0.45rem;">
+                          <button class="btn btn-success btn-sm" onclick="approveEvent('${ev.id}')">Approve</button>
+                          <button class="btn btn-danger btn-sm" onclick="openRejectModal('${ev.id}')">Reject</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        `;
+      } else if (state.adminTab === 'users') {
+        container.innerHTML = `
+          <div class="dash-header">
+            <div><h2>User Management</h2><p>Campus attendees, verified organizers, and administrators</p></div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th></tr></thead>
+                <tbody>
+                  ${state.users.map(u => `
+                    <tr>
+                      <td><span class="mono">${u.id}</span></td>
+                      <td><strong>${u.name}</strong></td>
+                      <td>${u.email}</td>
+                      <td><span class="badge ${u.role === 'ADMIN' ? 'badge-coral' : u.role === 'ORGANIZER' ? 'badge-violet' : 'badge-info'}">${u.role}</span></td>
+                      <td>${statusBadge(u.status)}</td>
+                      <td>${u.joined}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (state.adminTab === 'logs') {
+        container.innerHTML = `
+          <div class="dash-header">
+            <div><h2>Platform Activity Logs</h2><p>Live chronological audit trail of platform events</p></div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Timestamp</th><th>Level</th><th>Activity</th></tr></thead>
+                <tbody>
+                  ${state.logs.map(l => `
+                    <tr>
+                      <td style="white-space:nowrap;color:var(--text-muted);">${l.time}</td>
+                      <td><span class="badge ${l.type === 'SUCCESS' ? 'badge-success' : l.type === 'WARNING' ? 'badge-warning' : 'badge-info'}">${l.type}</span></td>
+                      <td>${l.message}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function approveEvent(eventId) {
+      const ev = state.events.find(e => e.id === eventId);
+      if (!ev) return;
+      ev.status = 'PUBLISHED';
+      addLog('SUCCESS', `Admin approved "${ev.title}" — now PUBLISHED in Attendee discovery.`);
+      showToast(`Approved "${ev.title}"! Now live for attendees.`, 'success');
+      renderAdmin();
+    }
+
+    function openRejectModal(eventId) {
+      state.pendingRejectEventId = eventId;
+      document.getElementById('reject-reason-input').value = '';
+      openModal('reject-modal');
+    }
+
+    function confirmRejectEvent() {
+      const ev = state.events.find(e => e.id === state.pendingRejectEventId);
+      if (!ev) return;
+      const reason = document.getElementById('reject-reason-input').value.trim() || 'Needs revision before publishing.';
+      ev.status = 'REJECTED';
+      addLog('WARNING', `Admin rejected "${ev.title}". Reason: ${reason}`);
+      closeModal('reject-modal');
+      showToast(`Rejected "${ev.title}".`, 'error');
+      renderAdmin();
+    }
+
+    /* =====================================================================
+       INITIALIZE APP
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAttendee();
+    });
+  </script>
+</body>
+</html>
